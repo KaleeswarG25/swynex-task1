@@ -1,0 +1,29 @@
+=== SYNTHETIC DATA - Validation Log ===
+
+[T01] Normal input (mock-input.json, 24 valid records)
+T01 exit=0 records=24 pass=True
+
+[T02a] Empty input file
+T02a exit=1 expected=1 (empty rejected)
+
+[T02b] Record with blank status (must be flagged, not replaced)
+T02b exit=2 expected=2 (flag raised). pass=True
+
+[T03] duration_seconds=-5 and stage=unknown_stage (must flag, not correct)
+T03 exit=2 first_record_flags=[unknown_stage,negative_duration] pass=True
+Python detected: True
+Repo root: C:\Users\EXWAR\Music\n\syxney\task1\swynex-task01-repo
+mock-input.json written (24 records, BOM-free)
+
+--- Running T01 (normal) ---
+T01: 24 records validated, 0 flagged
+
+--- Running T02 (empty + missing) ---
+T02a: ERROR input empty (0 records)
+T02b: 24 records validated, 1 flagged
+T02b: FLAG RUN-0001 -> ['unknown_status', 'missing_status']
+
+--- Running T03 (constraint violation) ---
+T03: 24 records validated, 1 flagged
+T03: FLAG RUN-0001 -> ['unknown_stage', 'negative_duration']
+mmdc not found - ASCII .txt and .mmd provided

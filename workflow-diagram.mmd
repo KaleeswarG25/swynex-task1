@@ -1,0 +1,17 @@
+flowchart TD
+    A[main - PROTECTED release only] -->|branch| B[develop]
+    B -->|branch| C[feature/validate-data]
+    C --> D[Edit validate.py + working-data.json]
+    D --> E[Run validation cases T01-T03]
+    E -->|all pass| F[Commit + push feature branch]
+    E -->|fail| D
+    F --> G[Pull Request -> develop]
+    G --> H{Reviewer approval + CI check}
+    H -->|reject| D
+    H -->|approve| I[Merge to develop]
+    I --> J[Cut release/v1.0.0 from develop]
+    J --> K[Pull Request -> main]
+    K --> L{Protected gate: approval + linear history + tag}
+    L -->|reject| J
+    L -->|approve| M[Merge to main + tag v1.0.0]
+    M --> N[Release artifact = workflow diagram + validation log]

@@ -1,0 +1,38 @@
+WORKFLOW DIAGRAM - Branch Workflow & Protected Release Path
+===========================================================
+
+  [ main ]  (PROTECTED: PR + review + linear history + tag; no direct push)
+     |
+     |  branch
+     v
+  [ develop ]
+     |
+     |  branch
+     v
+  [ feature/validate-data ]
+     |
+     |  edit validate.py + working-data.json
+     |  run validation cases T01-T03  --(fail)--> back to edit
+     |  (all pass)
+     v
+  [ commit + push feature branch ]
+     |
+     v
+  [ Pull Request -> develop ] --> (reviewer approval + CI check)
+     |                                   |-- reject --> back to edit
+     | approve
+     v
+  [ merge to develop ]
+     |
+     v
+  [ cut release/v1.0.0 from develop ]
+     |
+     v
+  [ Pull Request -> main ] --> (PROTECTED GATE: approval, linear history, tag)
+     |                                   |-- reject --> back to release
+     | approve
+     v
+  [ merge to main + tag v1.0.0 ]
+     |
+     v
+  [ Release artifact: workflow diagram + validation log ]
